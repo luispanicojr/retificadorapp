@@ -137,10 +137,14 @@ function setupChecklistHeader_(sheet, equipmentName) {
 }`;
 
   // ==================== STATE ====================
+  const appConfig = window.APP_CONFIG || {};
+  const defaultSheetsUrl = (appConfig.SHEETS_URL || "").trim();
+  const defaultEquipment = (appConfig.DEFAULT_EQUIPMENT || "CGT -1").trim();
+
   let currentStep = 0;
-  let sheetsUrl = localStorage.getItem(STORAGE_KEYS.URL) || "";
-  let equipments = loadJson(STORAGE_KEYS.EQUIPMENTS, ["CGT -1"]);
-  let activeEquipment = localStorage.getItem(STORAGE_KEYS.ACTIVE_EQUIPMENT) || equipments[0] || "CGT -1";
+  let sheetsUrl = (localStorage.getItem(STORAGE_KEYS.URL) || "").trim() || defaultSheetsUrl;
+  let equipments = loadJson(STORAGE_KEYS.EQUIPMENTS, [defaultEquipment]);
+  let activeEquipment = localStorage.getItem(STORAGE_KEYS.ACTIVE_EQUIPMENT) || equipments[0] || defaultEquipment;
   let historyItems = loadJson(STORAGE_KEYS.HISTORY, []);
   let currentTheme =
     localStorage.getItem(STORAGE_KEYS.THEME) ||
@@ -902,8 +906,13 @@ function setupChecklistHeader_(sheet, equipmentName) {
 
   function saveSheetsUrl() {
     const val = els.inputSheetsUrl.value.trim();
-    sheetsUrl = val;
-    localStorage.setItem(STORAGE_KEYS.URL, sheetsUrl);
+    if (val) {
+      localStorage.setItem(STORAGE_KEYS.URL, val);
+      sheetsUrl = val;
+    } else {
+      localStorage.removeItem(STORAGE_KEYS.URL);
+      sheetsUrl = defaultSheetsUrl;
+    }
     updateConnectionUi();
     els.urlTestFeedback.textContent = sheetsUrl
       ? "URL salva com sucesso!"
