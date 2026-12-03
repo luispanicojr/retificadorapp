@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Checklist Baterias / Retificador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-bg-curve" aria-hidden="true"></div>
+      <div class="header-content">
+        <div class="header-title-group">
+          <div class="brand-logo-wrap">
+            <img src="assets/logo-zilor-branco.svg" alt="Zilor" class="brand-logo" />
+          </div>
+          <div class="header-divider" aria-hidden="true"></div>
+          <div class="header-text-wrap">
+            <h1>Checklist Baterias / Retificador</h1>
+            <p class="header-subtitle" id="connection-status-text">Google Sheets não configurado</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <span class="equipment-badge" id="header-equipment-badge" title="Equipamento ativo">CGT -1</span>
+          <button type="button" class="icon-btn" id="btn-toggle-theme" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <button type="button" class="icon-btn" id="btn-open-settings" title="Configurações" aria-label="Configurações">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button type="button" class="nav-tab active" data-view="wizard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span>Novo Checklist</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3h18v18H3z"></path>
+            <path d="M3 9h18"></path>
+            <path d="M9 21V9"></path>
+          </svg>
+          <span>Histórico</span>
+          <span class="tab-badge" id="history-count-badge">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <!-- Setup Banner (shown when Sheets URL is not configured) -->
+      <div class="setup-banner" id="setup-banner" hidden>
+        <div class="setup-banner-text">
+          <strong>Conecte sua planilha do Google Sheets</strong>
+          <span>Os dados ficam salvos localmente até você colar a URL do Apps Script nas configurações.</span>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-light" id="btn-banner-settings">Configurar</button>
+      </div>
+
+      <!-- ==================== VIEW: WIZARD ==================== -->
+      <section id="view-wizard" class="view-section active">
+        <!-- Progress Bar & Stepper -->
+        <div class="wizard-progress-card">
+          <div class="progress-meta">
+            <span class="step-counter" id="step-counter">Passo 1 de 6</span>
+            <span class="step-section-label" id="step-section-label">Baterias</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="width: 16.66%"></div>
+          </div>
+          <div class="step-dots" id="step-dots" aria-label="Etapas do checklist"></div>
+        </div>
+
+        <!-- Wizard Form -->
+        <form id="checklist-form" novalidate>
+          <div class="wizard-card">
+
+            <!-- STEP 1: BATERIAS (DATA / TURNO / EQUIPAMENTO) -->
+            <div class="wizard-step active" data-step="0" data-section="Baterias">
+              <div class="step-header">
+                <span class="step-tag">Baterias</span>
+                <h2>Identificação da Inspeção</h2>
+                <p>Confirme a data e selecione o turno atual.</p>
+              </div>
+
+              <div class="field-group" id="equipment-selector-group" hidden>
+                <label for="input-equipment">Equipamento</label>
+                <select id="input-equipment" class="form-input"></select>
+              </div>
+
+              <div class="field-group">
+                <label for="input-data">Data</label>
+                <input type="date" id="input-data" class="form-input form-input-lg" required />
+              </div>
+
+              <div class="field-group">
+                <label>Turno</label>
+                <div class="segmented-grid cols-3" role="radiogroup" aria-label="Turno">
+                  <button type="button" class="choice-card" data-field="turno" data-value="A">
+                    <span class="choice-letter">A</span>
+                    <span class="choice-sub">Turno A</span>
+                  </button>
+                  <button type="button" class="choice-card" data-field="turno" data-value="B">
+                    <span class="choice-letter">B</span>
+                    <span class="choice-sub">Turno B</span>
+                  </button>
+                  <button type="button" class="choice-card" data-field="turno" data-value="C">
+                    <span class="choice-letter">C</span>
+                    <span class="choice-sub">Turno C</span>
+                  </button>
+                </div>
+                <p class="field-error" id="error-turno"></p>
+              </div>
+            </div>
+
+            <!-- STEP 2: ALARME & BATERIA (AHC %) -->
+            <div class="wizard-step" data-step="1" data-section="Retificador — Status">
+              <div class="step-header">
+                <span class="step-tag">Retificador</span>
+                <h2>Alarme e Carga da Bateria</h2>
+                <p>Verifique se há algum alarme ativo no painel e informe o percentual AHC.</p>
+              </div>
+
+              <div class="field-group">
+                <label>Alarme Ativo?</label>
+                <div class="segmented-grid cols-2" role="radiogroup" aria-label="Alarme">
+                  <button type="button" class="choice-card choice-ok" data-field="alarme" data-value="NÃO">
+                    <span class="choice-icon" aria-hidden="true">✓</span>
+                    <span class="choice-title">NÃO</span>
+                    <span class="choice-sub">Sem alarme</span>
+                  </button>
+                  <button type="button" class="choice-card choice-alert" data-field="alarme" data-value="SIM">
+                    <span class="choice-icon" aria-hidden="true">!</span>
+                    <span class="choice-title">SIM</span>
+                    <span class="choice-sub">Alarme ativo</span>
+                  </button>
+                </div>
+                <p class="field-error" id="error-alarme"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="input-bateria-ahc">Bateria — AHC %</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="input-bateria-ahc"
+                    class="form-input form-input-lg"
+                    inputmode="decimal"
+                    step="0.1"
+                    min="0"
+                    max="150"
+                    placeholder="Ex: 100"
+                    required
+                  />
+                  <span class="unit-badge">%</span>
+                </div>
+                <div class="battery-meter" aria-hidden="true">
+                  <div class="battery-meter-fill" id="battery-meter-fill" style="width: 0%"></div>
+                </div>
+                <p class="field-error" id="error-bateriaAhc"></p>
+              </div>
+            </div>
+
+            <!-- STEP 3: RETIFICADOR (TENSÃO / CORRENTE) -->
+            <div class="wizard-step" data-step="2" data-section="Retificador — Saída">
+              <div class="step-header">
+                <span class="step-tag">Retificador</span>
+                <h2>Leitura do Retificador</h2>
+                <p>Informe a tensão e a corrente indicadas no bloco Retificador.</p>
+              </div>
+
+              <div class="field-group">
+                <label for="input-ret-tensao">Tensão</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="input-ret-tensao"
+                    class="form-input form-input-lg"
+                    inputmode="decimal"
+                    step="0.01"
+                    placeholder="Ex: 135.2"
+                    required
+                  />
+                  <span class="unit-badge">V</span>
+                </div>
+                <p class="field-error" id="error-retTensao"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="input-ret-corrente">Corrente</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="input-ret-corrente"
+                    class="form-input form-input-lg"
+                    inputmode="decimal"
+                    step="0.01"
+                    placeholder="Ex: 12.5"
+                    required
+                  />
+                  <span class="unit-badge">A</span>
+                </div>
+                <p class="field-error" id="error-retCorrente"></p>
+              </div>
+            </div>
+
+            <!-- STEP 4: CONSUMIDOR (TENSÃO / CORRENTE) -->
+            <div class="wizard-step" data-step="3" data-section="Retificador — Consumidor">
+              <div class="step-header">
+                <span class="step-tag">Consumidor</span>
+                <h2>Leitura do Consumidor</h2>
+                <p>Informe a tensão e a corrente fornecidas ao consumidor.</p>
+              </div>
+
+              <div class="field-group">
+                <label for="input-cons-tensao">Tensão</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="input-cons-tensao"
+                    class="form-input form-input-lg"
+                    inputmode="decimal"
+                    step="0.01"
+                    placeholder="Ex: 125.0"
+                    required
+                  />
+                  <span class="unit-badge">V</span>
+                </div>
+                <p class="field-error" id="error-consTensao"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="input-cons-corrente">Corrente</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="input-cons-corrente"
+                    class="form-input form-input-lg"
+                    inputmode="decimal"
+                    step="0.01"
+                    placeholder="Ex: 10.8"
+                    required
+                  />
+                  <span class="unit-badge">A</span>
+                </div>
+                <p class="field-error" id="error-consCorrente"></p>
+              </div>
+            </div>
+
+            <!-- STEP 5: RETIFICADOR AC (AC / CORRENTE) -->
+            <div class="wizard-step" data-step="4" data-section="Retificador — Entrada AC">
+              <div class="step-header">
+                <span class="step-tag">Retificador AC</span>
+                <h2>Entrada AC do Retificador</h2>
+                <p>Informe a tensão de entrada AC e a corrente AC do retificador.</p>
+              </div>
+
+              <div class="field-group">
+                <label for="input-ac-tensao">AC (Tensão)</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="input-ac-tensao"
+                    class="form-input form-input-lg"
+                    inputmode="decimal"
+                    step="0.01"
+                    placeholder="Ex: 380"
+                    required
+                  />
+                  <span class="unit-badge">V AC</span>
+                </div>
+                <p class="field-error" id="error-acTensao"></p>
+              </div>
+
+              <div class="field-group">
+                <label for="input-ac-corrente">Corrente</label>
+                <div class="input-with-unit">
+                  <input
+                    type="number"
+                    id="input-ac-corrente"
+                    class="form-input form-input-lg"
+                    inputmode="decimal"
+                    step="0.01"
+                    placeholder="Ex: 4.2"
+                    required
+                  />
+                  <span class="unit-badge">A</span>
+                </div>
+                <p class="field-error" id="error-acCorrente"></p>
+              </div>
+            </div>
+
+            <!-- STEP 6: RESPONSÁVEL & REVISÃO -->
+            <div class="wizard-step" data-step="5" data-section="Finalização e Envio">
+              <div class="step-header">
+                <span class="step-tag">Conclusão</span>
+                <h2>Responsável e Revisão</h2>
+                <p>Informe seu nome, confirme a hora e revise os dados antes de enviar.</p>
+              </div>
+
+              <div class="two-col-fields">
+                <div class="field-group">
+                  <label for="input-nome">Nome do Operador</label>
+                  <input
+                    type="text"
+                    id="input-nome"
+                    class="form-input"
+                    placeholder="Seu nome"
+                    autocomplete="name"
+                    required
+                  />
+                  <p class="field-error" id="error-nome"></p>
+                </div>
+                <div class="field-group">
+                  <label for="input-hora">Hora</label>
+                  <input type="time" id="input-hora" class="form-input" required />
+                  <p class="field-error" id="error-hora"></p>
+                </div>
+              </div>
+
+              <!-- Review Card -->
+              <div class="review-box">
+                <div class="review-box-header">
+                  <span>Resumo do Checklist</span>
+                  <span class="review-hint">Toque em um item para editar</span>
+                </div>
+                <div class="review-grid" id="review-grid"></div>
+              </div>
+            </div>
+
+            <!-- Wizard Footer Controls -->
+            <div class="wizard-footer">
+              <button type="button" class="btn btn-secondary" id="btn-prev" disabled>
+                ← Voltar
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-next">
+                Próximo →
+              </button>
+              <button type="submit" class="btn btn-success" id="btn-submit" hidden>
+                <span class="btn-label">Enviar para Google Sheets</span>
+                <span class="spinner" hidden></span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- ==================== VIEW: HISTORY ==================== -->
+      <section id="view-history" class="view-section">
+        <div class="history-toolbar">
+          <div>
+            <h2>Registros Realizados</h2>
+            <p class="muted-text" id="history-subtitle">Histórico salvo neste dispositivo</p>
+          </div>
+          <div class="toolbar-buttons">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-pending" hidden>
+              ↻ Reenviar Pendentes
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">
+              ↓ Exportar CSV
+            </button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-clear-history">
+              Limpar
+            </button>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-scroll" id="history-table-container">
+            <table class="checklist-table" id="history-table">
+              <thead>
+                <tr class="group-header-row">
+                  <th rowspan="2">#</th>
+                  <th colspan="3" class="th-group-baterias">BATERIAS</th>
+                  <th colspan="9" class="th-group-retificador">RETIFICADOR</th>
+                  <th rowspan="2">STATUS</th>
+                </tr>
+                <tr class="sub-header-row">
+                  <th>EQUIP.</th>
+                  <th>DATA</th>
+                  <th>TURNO</th>
+                  <th>ALARME</th>
+                  <th>BATERIA AHC %</th>
+                  <th>RET. TENSÃO</th>
+                  <th>RET. CORRENTE</th>
+                  <th>CONS. TENSÃO</th>
+                  <th>CONS. CORRENTE</th>
+                  <th>RET. AC</th>
+                  <th>AC CORRENTE</th>
+                  <th>NOME/HORA</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" id="history-empty">
+            <p>Nenhum checklist registrado ainda.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-go-new">Preencher primeiro checklist</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div class="modal-backdrop" id="settings-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+      <div class="modal-header">
+        <h2 id="settings-modal-title">Configurações</h2>
+        <button type="button" class="icon-btn icon-btn-dark" id="btn-close-settings" aria-label="Fechar">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Google Sheets Connection -->
+        <div class="settings-section">
+          <h3>Integração com Google Sheets</h3>
+          <p class="muted-text">
+            Cole abaixo a URL do Web App gerada no Google Apps Script da sua planilha.
+          </p>
+          <div class="field-group">
+            <label for="input-sheets-url">URL do Google Apps Script</label>
+            <input
+              type="url"
+              id="input-sheets-url"
+              class="form-input"
+              placeholder="https://script.google.com/macros/s/.../exec"
+            />
+          </div>
+          <div class="settings-inline-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="btn-save-url">Salvar URL</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-test-url">Testar Conexão</button>
+          </div>
+          <p class="status-feedback" id="url-test-feedback"></p>
+
+          <details class="setup-guide">
+            <summary>Como configurar na sua planilha (3 minutos)</summary>
+            <ol>
+              <li>Abra ou crie uma planilha no <strong>Google Sheets</strong>.</li>
+              <li>No menu superior, clique em <strong>Extensões → Apps Script</strong>.</li>
+              <li>Apague o código inicial, cole o código do arquivo <code>google-apps-script/Code.gs</code> (ou clique no botão abaixo para copiar) e clique em <strong>Salvar</strong>.</li>
+              <li>Clique em <strong>Implantar → Nova implantação</strong>.</li>
+              <li>Em <em>Tipo</em>, escolha <strong>App da Web</strong>. Em <em>Executar como</em>, deixe <strong>Eu</strong>. Em <em>Quem pode acessar</em>, selecione <strong>Qualquer pessoa</strong>.</li>
+              <li>Clique em <strong>Implantar</strong>, autorize o acesso e copie a <strong>URL do app da Web</strong> gerada.</li>
+              <li>Cole a URL no campo acima e clique em <strong>Salvar URL</strong>.</li>
+            </ol>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-gas">
+              Copiar Código do Apps Script
+            </button>
+          </details>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Appearance / Theme -->
+        <div class="settings-section">
+          <h3>Aparência</h3>
+          <p class="muted-text">Escolha entre o tema claro ou escuro (ideal para turnos noturnos).</p>
+          <div class="theme-selector-row">
+            <button type="button" class="theme-option-btn" data-theme-choice="light">☀ Tema Claro</button>
+            <button type="button" class="theme-option-btn" data-theme-choice="dark">🌙 Tema Escuro</button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- Equipments Management -->
+        <div class="settings-section">
+          <h3>Equipamentos</h3>
+          <p class="muted-text">
+            Padrão configurado como <strong>CGT -1</strong>. Adicione outros equipamentos se precisar alternar entre eles.
+          </p>
+          <div class="equipment-list" id="settings-equipment-list"></div>
+          <div class="add-equipment-row">
+            <input type="text" id="input-new-equipment" class="form-input" placeholder="Ex: CGT -2" />
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-equipment">Adicionar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
