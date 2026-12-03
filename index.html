@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Checklist Baterias / Retificador</title>
+  <meta name="theme-color" content="#0f4c29" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Checklist Zilor" />
+  <title>Checklist Baterias / Retificador — Zilor</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo-zilor.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -26,7 +32,10 @@
           </div>
         </div>
         <div class="header-actions">
-          <span class="equipment-badge" id="header-equipment-badge" title="Equipamento ativo">CGT -1</span>
+          <button type="button" class="btn-install-pill" id="btn-install-app" hidden title="Instalar aplicativo no dispositivo">
+            ↓ Instalar
+          </button>
+          <span class="equipment-badge" id="header-equipment-badge" title="Retificador selecionado">CGT -1</span>
           <button type="button" class="icon-btn" id="btn-toggle-theme" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">
             <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5"></circle>
@@ -79,7 +88,7 @@
       <div class="setup-banner" id="setup-banner" hidden>
         <div class="setup-banner-text">
           <strong>Conecte sua planilha do Google Sheets</strong>
-          <span>Os dados ficam salvos localmente até você colar a URL do Apps Script nas configurações.</span>
+          <span>Os dados ficam salvos localmente até você configurar a URL do Apps Script.</span>
         </div>
         <button type="button" class="btn btn-sm btn-outline-light" id="btn-banner-settings">Configurar</button>
       </div>
@@ -90,7 +99,7 @@
         <div class="wizard-progress-card">
           <div class="progress-meta">
             <span class="step-counter" id="step-counter">Passo 1 de 6</span>
-            <span class="step-section-label" id="step-section-label">Baterias</span>
+            <span class="step-section-label" id="step-section-label">Identificação</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" id="progress-fill" style="width: 16.66%"></div>
@@ -98,262 +107,10 @@
           <div class="step-dots" id="step-dots" aria-label="Etapas do checklist"></div>
         </div>
 
-        <!-- Wizard Form -->
+        <!-- Dynamic Wizard Form -->
         <form id="checklist-form" novalidate>
           <div class="wizard-card">
-
-            <!-- STEP 1: BATERIAS (DATA / TURNO / EQUIPAMENTO) -->
-            <div class="wizard-step active" data-step="0" data-section="Baterias">
-              <div class="step-header">
-                <span class="step-tag">Baterias</span>
-                <h2>Identificação da Inspeção</h2>
-                <p>Confirme a data e selecione o turno atual.</p>
-              </div>
-
-              <div class="field-group" id="equipment-selector-group" hidden>
-                <label for="input-equipment">Equipamento</label>
-                <select id="input-equipment" class="form-input"></select>
-              </div>
-
-              <div class="field-group">
-                <label for="input-data">Data</label>
-                <input type="date" id="input-data" class="form-input form-input-lg" required />
-              </div>
-
-              <div class="field-group">
-                <label>Turno</label>
-                <div class="segmented-grid cols-3" role="radiogroup" aria-label="Turno">
-                  <button type="button" class="choice-card" data-field="turno" data-value="A">
-                    <span class="choice-letter">A</span>
-                    <span class="choice-sub">Turno A</span>
-                  </button>
-                  <button type="button" class="choice-card" data-field="turno" data-value="B">
-                    <span class="choice-letter">B</span>
-                    <span class="choice-sub">Turno B</span>
-                  </button>
-                  <button type="button" class="choice-card" data-field="turno" data-value="C">
-                    <span class="choice-letter">C</span>
-                    <span class="choice-sub">Turno C</span>
-                  </button>
-                </div>
-                <p class="field-error" id="error-turno"></p>
-              </div>
-            </div>
-
-            <!-- STEP 2: ALARME & BATERIA (AHC %) -->
-            <div class="wizard-step" data-step="1" data-section="Retificador — Status">
-              <div class="step-header">
-                <span class="step-tag">Retificador</span>
-                <h2>Alarme e Carga da Bateria</h2>
-                <p>Verifique se há algum alarme ativo no painel e informe o percentual AHC.</p>
-              </div>
-
-              <div class="field-group">
-                <label>Alarme Ativo?</label>
-                <div class="segmented-grid cols-2" role="radiogroup" aria-label="Alarme">
-                  <button type="button" class="choice-card choice-ok" data-field="alarme" data-value="NÃO">
-                    <span class="choice-icon" aria-hidden="true">✓</span>
-                    <span class="choice-title">NÃO</span>
-                    <span class="choice-sub">Sem alarme</span>
-                  </button>
-                  <button type="button" class="choice-card choice-alert" data-field="alarme" data-value="SIM">
-                    <span class="choice-icon" aria-hidden="true">!</span>
-                    <span class="choice-title">SIM</span>
-                    <span class="choice-sub">Alarme ativo</span>
-                  </button>
-                </div>
-                <p class="field-error" id="error-alarme"></p>
-              </div>
-
-              <div class="field-group">
-                <label for="input-bateria-ahc">Bateria — AHC %</label>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="input-bateria-ahc"
-                    class="form-input form-input-lg"
-                    inputmode="decimal"
-                    step="0.1"
-                    min="0"
-                    max="150"
-                    placeholder="Ex: 100"
-                    required
-                  />
-                  <span class="unit-badge">%</span>
-                </div>
-                <div class="battery-meter" aria-hidden="true">
-                  <div class="battery-meter-fill" id="battery-meter-fill" style="width: 0%"></div>
-                </div>
-                <p class="field-error" id="error-bateriaAhc"></p>
-              </div>
-            </div>
-
-            <!-- STEP 3: RETIFICADOR (TENSÃO / CORRENTE) -->
-            <div class="wizard-step" data-step="2" data-section="Retificador — Saída">
-              <div class="step-header">
-                <span class="step-tag">Retificador</span>
-                <h2>Leitura do Retificador</h2>
-                <p>Informe a tensão e a corrente indicadas no bloco Retificador.</p>
-              </div>
-
-              <div class="field-group">
-                <label for="input-ret-tensao">Tensão</label>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="input-ret-tensao"
-                    class="form-input form-input-lg"
-                    inputmode="decimal"
-                    step="0.01"
-                    placeholder="Ex: 135.2"
-                    required
-                  />
-                  <span class="unit-badge">V</span>
-                </div>
-                <p class="field-error" id="error-retTensao"></p>
-              </div>
-
-              <div class="field-group">
-                <label for="input-ret-corrente">Corrente</label>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="input-ret-corrente"
-                    class="form-input form-input-lg"
-                    inputmode="decimal"
-                    step="0.01"
-                    placeholder="Ex: 12.5"
-                    required
-                  />
-                  <span class="unit-badge">A</span>
-                </div>
-                <p class="field-error" id="error-retCorrente"></p>
-              </div>
-            </div>
-
-            <!-- STEP 4: CONSUMIDOR (TENSÃO / CORRENTE) -->
-            <div class="wizard-step" data-step="3" data-section="Retificador — Consumidor">
-              <div class="step-header">
-                <span class="step-tag">Consumidor</span>
-                <h2>Leitura do Consumidor</h2>
-                <p>Informe a tensão e a corrente fornecidas ao consumidor.</p>
-              </div>
-
-              <div class="field-group">
-                <label for="input-cons-tensao">Tensão</label>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="input-cons-tensao"
-                    class="form-input form-input-lg"
-                    inputmode="decimal"
-                    step="0.01"
-                    placeholder="Ex: 125.0"
-                    required
-                  />
-                  <span class="unit-badge">V</span>
-                </div>
-                <p class="field-error" id="error-consTensao"></p>
-              </div>
-
-              <div class="field-group">
-                <label for="input-cons-corrente">Corrente</label>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="input-cons-corrente"
-                    class="form-input form-input-lg"
-                    inputmode="decimal"
-                    step="0.01"
-                    placeholder="Ex: 10.8"
-                    required
-                  />
-                  <span class="unit-badge">A</span>
-                </div>
-                <p class="field-error" id="error-consCorrente"></p>
-              </div>
-            </div>
-
-            <!-- STEP 5: RETIFICADOR AC (AC / CORRENTE) -->
-            <div class="wizard-step" data-step="4" data-section="Retificador — Entrada AC">
-              <div class="step-header">
-                <span class="step-tag">Retificador AC</span>
-                <h2>Entrada AC do Retificador</h2>
-                <p>Informe a tensão de entrada AC e a corrente AC do retificador.</p>
-              </div>
-
-              <div class="field-group">
-                <label for="input-ac-tensao">AC (Tensão)</label>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="input-ac-tensao"
-                    class="form-input form-input-lg"
-                    inputmode="decimal"
-                    step="0.01"
-                    placeholder="Ex: 380"
-                    required
-                  />
-                  <span class="unit-badge">V AC</span>
-                </div>
-                <p class="field-error" id="error-acTensao"></p>
-              </div>
-
-              <div class="field-group">
-                <label for="input-ac-corrente">Corrente</label>
-                <div class="input-with-unit">
-                  <input
-                    type="number"
-                    id="input-ac-corrente"
-                    class="form-input form-input-lg"
-                    inputmode="decimal"
-                    step="0.01"
-                    placeholder="Ex: 4.2"
-                    required
-                  />
-                  <span class="unit-badge">A</span>
-                </div>
-                <p class="field-error" id="error-acCorrente"></p>
-              </div>
-            </div>
-
-            <!-- STEP 6: RESPONSÁVEL & REVISÃO -->
-            <div class="wizard-step" data-step="5" data-section="Finalização e Envio">
-              <div class="step-header">
-                <span class="step-tag">Conclusão</span>
-                <h2>Responsável e Revisão</h2>
-                <p>Informe seu nome, confirme a hora e revise os dados antes de enviar.</p>
-              </div>
-
-              <div class="two-col-fields">
-                <div class="field-group">
-                  <label for="input-nome">Nome do Operador</label>
-                  <input
-                    type="text"
-                    id="input-nome"
-                    class="form-input"
-                    placeholder="Seu nome"
-                    autocomplete="name"
-                    required
-                  />
-                  <p class="field-error" id="error-nome"></p>
-                </div>
-                <div class="field-group">
-                  <label for="input-hora">Hora</label>
-                  <input type="time" id="input-hora" class="form-input" required />
-                  <p class="field-error" id="error-hora"></p>
-                </div>
-              </div>
-
-              <!-- Review Card -->
-              <div class="review-box">
-                <div class="review-box-header">
-                  <span>Resumo do Checklist</span>
-                  <span class="review-hint">Toque em um item para editar</span>
-                </div>
-                <div class="review-grid" id="review-grid"></div>
-              </div>
-            </div>
+            <div id="wizard-step-container"></div>
 
             <!-- Wizard Footer Controls -->
             <div class="wizard-footer">
@@ -377,7 +134,7 @@
         <div class="history-toolbar">
           <div>
             <h2>Registros Realizados</h2>
-            <p class="muted-text" id="history-subtitle">Histórico salvo neste dispositivo</p>
+            <p class="muted-text" id="history-subtitle">Filtre por retificador para ver a tabela no formato do checklist</p>
           </div>
           <div class="toolbar-buttons">
             <button type="button" class="btn btn-secondary btn-sm" id="btn-sync-pending" hidden>
@@ -392,37 +149,19 @@
           </div>
         </div>
 
+        <!-- Filter Pills by Rectifier -->
+        <div class="history-filter-bar" id="history-filter-bar"></div>
+
         <div class="table-card">
           <div class="table-scroll" id="history-table-container">
             <table class="checklist-table" id="history-table">
-              <thead>
-                <tr class="group-header-row">
-                  <th rowspan="2">#</th>
-                  <th colspan="3" class="th-group-baterias">BATERIAS</th>
-                  <th colspan="9" class="th-group-retificador">RETIFICADOR</th>
-                  <th rowspan="2">STATUS</th>
-                </tr>
-                <tr class="sub-header-row">
-                  <th>EQUIP.</th>
-                  <th>DATA</th>
-                  <th>TURNO</th>
-                  <th>ALARME</th>
-                  <th>BATERIA AHC %</th>
-                  <th>RET. TENSÃO</th>
-                  <th>RET. CORRENTE</th>
-                  <th>CONS. TENSÃO</th>
-                  <th>CONS. CORRENTE</th>
-                  <th>RET. AC</th>
-                  <th>AC CORRENTE</th>
-                  <th>NOME/HORA</th>
-                </tr>
-              </thead>
+              <thead id="history-thead"></thead>
               <tbody id="history-tbody"></tbody>
             </table>
           </div>
           <div class="empty-state" id="history-empty">
-            <p>Nenhum checklist registrado ainda.</p>
-            <button type="button" class="btn btn-primary btn-sm" id="btn-go-new">Preencher primeiro checklist</button>
+            <p>Nenhum checklist registrado para este retificador ainda.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-go-new">Preencher checklist</button>
           </div>
         </div>
       </section>
@@ -442,7 +181,8 @@
         <div class="settings-section">
           <h3>Integração com Google Sheets</h3>
           <p class="muted-text">
-            Cole abaixo a URL do Web App gerada no Google Apps Script da sua planilha.
+            Cole a URL do Web App do Google Apps Script (ou configure uma única vez no arquivo <code>config.js</code>).
+            Cada retificador cria automaticamente sua própria aba na planilha (<code>CGT -1</code>, <code>CGT -2</code>, <code>SE 138 KV</code> e <code>SE 138</code>).
           </p>
           <div class="field-group">
             <label for="input-sheets-url">URL do Google Apps Script</label>
@@ -464,11 +204,11 @@
             <ol>
               <li>Abra ou crie uma planilha no <strong>Google Sheets</strong>.</li>
               <li>No menu superior, clique em <strong>Extensões → Apps Script</strong>.</li>
-              <li>Apague o código inicial, cole o código do arquivo <code>google-apps-script/Code.gs</code> (ou clique no botão abaixo para copiar) e clique em <strong>Salvar</strong>.</li>
+              <li>Apague o código inicial, cole o código atualizado de <code>google-apps-script/Code.gs</code> (ou clique no botão abaixo) e clique em <strong>Salvar</strong>.</li>
               <li>Clique em <strong>Implantar → Nova implantação</strong>.</li>
               <li>Em <em>Tipo</em>, escolha <strong>App da Web</strong>. Em <em>Executar como</em>, deixe <strong>Eu</strong>. Em <em>Quem pode acessar</em>, selecione <strong>Qualquer pessoa</strong>.</li>
               <li>Clique em <strong>Implantar</strong>, autorize o acesso e copie a <strong>URL do app da Web</strong> gerada.</li>
-              <li>Cole a URL no campo acima e clique em <strong>Salvar URL</strong>.</li>
+              <li>Cole a URL acima (ou no arquivo <code>config.js</code> para todos os celulares).</li>
             </ol>
             <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-gas">
               Copiar Código do Apps Script
@@ -485,21 +225,6 @@
           <div class="theme-selector-row">
             <button type="button" class="theme-option-btn" data-theme-choice="light">☀ Tema Claro</button>
             <button type="button" class="theme-option-btn" data-theme-choice="dark">🌙 Tema Escuro</button>
-          </div>
-        </div>
-
-        <hr class="divider" />
-
-        <!-- Equipments Management -->
-        <div class="settings-section">
-          <h3>Equipamentos</h3>
-          <p class="muted-text">
-            Padrão configurado como <strong>CGT -1</strong>. Adicione outros equipamentos se precisar alternar entre eles.
-          </p>
-          <div class="equipment-list" id="settings-equipment-list"></div>
-          <div class="add-equipment-row">
-            <input type="text" id="input-new-equipment" class="form-input" placeholder="Ex: CGT -2" />
-            <button type="button" class="btn btn-secondary btn-sm" id="btn-add-equipment">Adicionar</button>
           </div>
         </div>
       </div>
